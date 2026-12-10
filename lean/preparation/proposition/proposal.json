@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every prime \\(p\\) satisfy \\(t_0(p)\\le 3\\)? Equivalently, for every prime \\(p\\), is there an integer \\(t\\) with \\(1\\le t\\le 3\\) such that \\(S_p^{(1)}(p^k-1)\\ge k\\) for every integer \\(k\\ge t\\)?",
+      "id": "universal-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → ∃ t : ℕ, t ≤ 3 ∧ CloitreLCMThreshold.admissible p t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a prime \\(p\\) and an integer \\(m\\ge 1\\), define the 1-hit stock by\n\\[\nS_p^{(1)}(m)=\\#\\{q\\le m : q\\text{ is prime},\\ q\\ne 3,\\ q\\equiv -1\\pmod p\\}.\n\\]",
+      "id": "stock-definition",
+      "lean_fragment": "def CloitreLCMThreshold.eligiblePrimes (p m : ℕ) : Finset ℕ :=\n  (Finset.range (m + 1)).filter (fun q => q.Prime ∧ q ≠ 3 ∧ p ∣ q + 1)\n\ndef CloitreLCMThreshold.stock (p m : ℕ) : ℕ :=\n  (CloitreLCMThreshold.eligiblePrimes p m).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The permanent threshold \\(t_0(p)\\) is the least integer \\(t\\ge 1\\) such that \\(S_p^{(1)}(p^k-1)\\ge k\\) for every integer \\(k\\ge t\\). Lemma 5.2 gives existence for every prime \\(p\\).",
+      "id": "permanence-and-least-threshold",
+      "lean_fragment": "def CloitreLCMThreshold.admissible (p t : ℕ) : Prop :=\n  1 ≤ t ∧ ∀ k : ℕ, t ≤ k → k ≤ CloitreLCMThreshold.stock p (p ^ k - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-03148bbf5d65a606b65fb1c6298ad90dfa0225ed",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the bound through a positive threshold witness at most three and the stock inequality at every later checkpoint. The finite set counts exactly the primes of Definition 3.5.",
+      "credit": "Benoît Cloitre posed this question in arXiv:2510.18891v3 and reported four as a numerical candidate at modulus two. TrureTuring contributors supplied the pinned formal disproof.",
+      "motivation": "The permanent threshold marks when the supply of eligible primes meets the required count at every subsequent prime-power checkpoint. Cloitre asks in §7.4 whether three is a uniform upper bound.",
+      "statement": "Does every prime \\(p\\) satisfy \\(t_0(p)\\le 3\\)? Equivalently, for every prime \\(p\\), is there an integer \\(t\\) with \\(1\\le t\\le 3\\) such that \\(S_p^{(1)}(p^k-1)\\ge k\\) for every integer \\(k\\ge t\\)?",
+      "title": "Is Cloitre’s permanent 1-hit stock threshold at most three for every prime?"
+    },
+    "zh": {
+      "contribution": "冻结目标用存在一个至多为三的正整数阈值来表达原问，并要求在该阈值起的每个检查点都满足计数下界。有限集按定义 3.5 逐一计入符合条件的素数。",
+      "credit": "Benoît Cloitre 在 arXiv:2510.18891v3 提出原问，并给出模数二的数值候选四。固定提交中的形式化否证归于 TrureTuring 贡献者。",
+      "motivation": "永久阈值标记计入的素数在此后每个素数幂检查点都足够的起点。Cloitre 在第 7.4 节第一问询问三能否作为所有素数的统一上界。",
+      "statement": "对每个素数 \\(p\\)，是否都有 \\(t_0(p)\\le 3\\)？等价地，对每个素数 \\(p\\)，是否存在整数 \\(t\\) 满足 \\(1\\le t\\le 3\\)，使所有整数 \\(k\\ge t\\) 都满足 \\(S_p^{(1)}(p^k-1)\\ge k\\)？",
+      "title": "Cloitre 的 1-hit 计数永久阈值对所有素数都至多为 3 吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041816-1A50-CloitreLCMPermanentThresholdThree",
+  "review_scope": {
+    "boundary_cases": "The admissibility implication includes k = t and the stock includes q = m. Threshold three is allowed. At p = 2 and k = 3 the pinned stock value is two.",
+    "correspondence": {
+      "conclusion": "Each prime is asserted to have an admissible threshold t ≤ 3. This gives t₀(p) ≤ 3 by leastness, and the reverse follows by taking t = t₀(p) using Lemma 5.2.",
+      "correspondence": "The frozen README states the prime and threshold quantifiers, the qualifying prime count and the permanent inequality. The exact anchored Lean fragments implement each part, including the inclusive endpoints.",
+      "definitions": "Definitions 3.5 and 5.1 supply the 1-hit stock and the least permanent threshold. The Lean finite set keeps the same endpoint, primality predicate, exclusion of 3 and congruence condition.",
+      "hypotheses": "The outer domain is all primes. Every checkpoint has k ≥ t ≥ 1 and p ≥ 2, so the positive domain m ≥ 1 of the stock definition is respected.",
+      "reviewer": "site-review-of9uZxhE6vVrm54fSayKNrGwzJicPrcI_9elj5x411E",
+      "scope": "The target covers §7.4 question one. The twin-prime exclusion and the family with K ≥ 3 are the second and third questions in the same section.",
+      "source_statement": "The first question in §7.4 on page 23 asks whether t₀(p) ≤ 3 for all primes. The frozen English manuscript and both decoded publication statements include the equivalent bounded-witness formulation."
+    },
+    "dependencies": "The source correspondence uses Definitions 3.5 and 5.1 and Lemma 5.2. The submitted target imports Mathlib. The proposed Solution.lean depends on the fixed TrureTuring result and will be checked by topic CI.",
+    "domains": "The translated prose uses integers for m, t and k with lower bounds that make them positive. The Lean natural-number restriction therefore agrees at every input used by the target. A prime p is a natural number at least two.",
+    "nonvacuity": "The prime premise is inhabited by p = 2. The explicit checkpoint k = 3 lies in the quantified tail for every candidate t, and its stock violates the required inequality.",
+    "preparer": "site-publication-03148bbf5d65a606b65fb1c6298ad90dfa0225ed",
+    "reviewer": "site-review-of9uZxhE6vVrm54fSayKNrGwzJicPrcI_9elj5x411E",
+    "source_sha256": "54ee464425c24088bdd282baccc6fcfe60ef367e3aa9b88ff77ce0bea5c85700",
+    "target_digest": "83c73fbd28e97231371373e1064b1dfff25cfeeeeefc5347796d9939fe54bbbb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoît Cloitre"
+    ],
+    "locator": "arXiv:2510.18891v3, §7.4, p. 23, first question. Definition 3.5, p. 6, and Definition 5.1, p. 10.",
+    "path": "README.md",
+    "prior_credit": "Cloitre gives t₀(2) = 4 as a numerical candidate in Remark 5.4. At the fixed commit, TrureTuring contributors formally refute the universal bound in CloitreLCMThresholdRefutation.result and establish the exact threshold at modulus 2 in admissible_two_iff.",
+    "revision": "03148bbf5d65a606b65fb1c6298ad90dfa0225ed",
+    "sha256": "54ee464425c24088bdd282baccc6fcfe60ef367e3aa9b88ff77ce0bea5c85700"
+  },
+  "source_digest": "54ee464425c24088bdd282baccc6fcfe60ef367e3aa9b88ff77ce0bea5c85700",
+  "sources": {
+    "README.md": {
+      "sha256": "54ee464425c24088bdd282baccc6fcfe60ef367e3aa9b88ff77ce0bea5c85700"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The primes counted by the 1-hit stock in Definition 3.5. -/\ndef CloitreLCMThreshold.eligiblePrimes (p m : ℕ) : Finset ℕ :=\n  (Finset.range (m + 1)).filter (fun q => q.Prime ∧ q ≠ 3 ∧ p ∣ q + 1)\n\ndef CloitreLCMThreshold.stock (p m : ℕ) : ℕ :=\n  (CloitreLCMThreshold.eligiblePrimes p m).card\n\n/-- The condition on a threshold in Definition 5.1. -/\ndef CloitreLCMThreshold.admissible (p t : ℕ) : Prop :=\n  1 ≤ t ∧ ∀ k : ℕ, t ≤ k → k ≤ CloitreLCMThreshold.stock p (p ^ k - 1)\n\n/-- Cloitre, §7.4, first question. Does every prime have a threshold at most three? -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → ∃ t : ℕ, t ≤ 3 ∧ CloitreLCMThreshold.admissible p t\n",
+    "state": "preparing",
+    "target_digest": "83c73fbd28e97231371373e1064b1dfff25cfeeeeefc5347796d9939fe54bbbb"
+  },
+  "target_id": "proposition"
+}
