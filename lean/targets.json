@@ -24,6 +24,30 @@
           "value": "从这一阈值起，在每个素数幂对应的检查点，计入的素数个数至少等于该幂的指数。若统一上界 3 成立，第 5 节的有效有限化便可对所有素数使用相同的起始指数。"
         }
       },
+      "review": {
+        "boundary_cases": "The admissibility implication includes k = t and the stock includes q = m. Threshold three is allowed. At p = 2 and k = 3 the pinned stock value is two.",
+        "correspondence": {
+          "conclusion": "Each prime is asserted to have an admissible threshold t ≤ 3. This gives t₀(p) ≤ 3 by leastness, and the reverse follows by taking t = t₀(p) using Lemma 5.2.",
+          "correspondence": "The frozen README states the prime and threshold quantifiers, the qualifying prime count and the permanent inequality. The exact anchored Lean fragments implement each part, including the inclusive endpoints.",
+          "definitions": "Definitions 3.5 and 5.1 supply the 1-hit stock and the least permanent threshold. The Lean finite set keeps the same endpoint, primality predicate, exclusion of 3 and congruence condition.",
+          "hypotheses": "The outer domain is all primes. Every checkpoint has k ≥ t ≥ 1 and p ≥ 2, so the positive domain m ≥ 1 of the stock definition is respected.",
+          "reviewer": "site-review-of9uZxhE6vVrm54fSayKNrGwzJicPrcI_9elj5x411E",
+          "scope": "The target covers §7.4 question one. The twin-prime exclusion and the family with K ≥ 3 are the second and third questions in the same section.",
+          "source_statement": "The first question in §7.4 on page 23 asks whether t₀(p) ≤ 3 for all primes. The frozen English manuscript and both decoded publication statements include the equivalent bounded-witness formulation."
+        },
+        "dependencies": "The source correspondence uses Definitions 3.5 and 5.1 and Lemma 5.2. The submitted target imports Mathlib. The proposed Solution.lean depends on the fixed TrureTuring result and will be checked by topic CI.",
+        "domains": "The translated prose uses integers for m, t and k with lower bounds that make them positive. The Lean natural-number restriction therefore agrees at every input used by the target. A prime p is a natural number at least two.",
+        "evidence": {
+          "audit_sha256": "0dd22fed8cc404690d6fbd0018801dbc169f2e7dad0d32e7b0f76afda6fbd8ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f99c92e6a23a12971d872705aeb5834864af624adb7ec26184c5c2647399388d"
+        },
+        "nonvacuity": "The prime premise is inhabited by p = 2. The explicit checkpoint k = 3 lies in the quantified tail for every candidate t, and its stock violates the required inequality.",
+        "preparer": "site-publication-03148bbf5d65a606b65fb1c6298ad90dfa0225ed",
+        "reviewer": "site-review-of9uZxhE6vVrm54fSayKNrGwzJicPrcI_9elj5x411E",
+        "source_sha256": "54ee464425c24088bdd282baccc6fcfe60ef367e3aa9b88ff77ce0bea5c85700",
+        "target_digest": "83c73fbd28e97231371373e1064b1dfff25cfeeeeefc5347796d9939fe54bbbb"
+      },
       "source": {
         "authors": [
           "Benoît Cloitre"
@@ -34,7 +58,7 @@
         "revision": "03148bbf5d65a606b65fb1c6298ad90dfa0225ed",
         "sha256": "54ee464425c24088bdd282baccc6fcfe60ef367e3aa9b88ff77ce0bea5c85700"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "83c73fbd28e97231371373e1064b1dfff25cfeeeeefc5347796d9939fe54bbbb"
     }
   }
