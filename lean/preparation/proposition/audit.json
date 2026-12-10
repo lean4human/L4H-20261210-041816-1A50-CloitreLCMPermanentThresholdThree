@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The upper endpoint t = 3 is allowed. Every candidate with t ≤ 3 must pass the checkpoint k = 3, including the ones that start earlier.",
+      "clause": "universal-bound",
+      "conclusion": "The frozen target is the affirmative answer to the question on page 23. The upstream theorem proves the negation of the corresponding claim.",
+      "definitions": "The paper bounds the least permanent threshold t₀(p). Existence of an admissible t at most three is equivalent because t₀(p) is itself admissible and is at most every admissible t.",
+      "dependencies": "Definition 5.1 and Lemma 5.2 justify the reading in terms of the least threshold. The pinned result has the type ¬ claim and the four frozen definitions expand to the upstream definitions.",
+      "hypotheses": "The explicit premise p.Prime includes 2. The conjunct t ≤ 3 supplies the upper bound and the definition of admissible supplies 1 ≤ t.",
+      "nonvacuity": "At the prime p = 2, the pinned declaration computes a stock of two at the checkpoint k = 3. Thus every candidate t in the allowed range fails a required inequality.",
+      "quantifiers": "For every natural number p satisfying Nat.Prime, the target asks for one t whose value may depend on p. Admissibility then quantifies over every k at or above that same t.",
+      "scope_and_credit": "Benoît Cloitre asks this question in §7.4. Remark 5.4 reports a numerical candidate at modulus two. The fixed TrureTuring declaration supplies the formal disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right endpoint q = m is included by range (m + 1). The primality test excludes 0 and 1 and the additional filter excludes 3 even if the congruence holds.",
+      "clause": "stock-definition",
+      "conclusion": "The cardinality is precisely the source stock S with subscript p and superscript (1). The eligible prime test uses the residue −1 under the same modulus p.",
+      "definitions": "Finset.range (m + 1) enumerates q ≤ m. The filter preserves primality, excludes 3, and expresses q ≡ −1 modulo p by p ∣ q + 1. The card projection counts each qualifying q once.",
+      "dependencies": "The stock clause depends on Mathlib finite sets and natural number primality and divisibility. The frozen and upstream stock functions expand to the same filter and cardinality.",
+      "hypotheses": "Definition 3.5 assumes a prime p and m ≥ 1. Every checkpoint has p ≥ 2 and k ≥ t ≥ 1, which gives m ≥ 1 despite the total Lean stock definition.",
+      "nonvacuity": "For p = 2 and m = 7 the fixed upstream file identifies 5 and 7 as the counted primes and records cardinality two at this checkpoint.",
+      "quantifiers": "At each pair of inputs p and m the finite set ranges over natural q up to and including m. The target evaluates it at m = p^k − 1 for each admissibility checkpoint.",
+      "scope_and_credit": "This clause transcribes Cloitre’s Definition 3.5 in §3.2 on page 6. The counterexample’s stock computation is documented in the fixed TrureTuring file.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The checkpoint k = t is included, and natural subtraction agrees with ordinary subtraction at p^k − 1 because p^k ≥ 2 on the relevant domain.",
+      "clause": "permanence-and-least-threshold",
+      "conclusion": "At each checked exponent k the stock at p^k − 1 is at least k. Lean writes the same inequality with k on the left of ≤. The outer bounded witness gives the requested bound on t₀(p).",
+      "definitions": "Admissibility conjoins positivity of t with k ≤ stock p (p ^ k - 1) for every k at or above t. Definition 5.1 defines t₀(p) as the least such t.",
+      "dependencies": "Lemma 5.2 proves existence of t₀(p) for every prime. Together with leastness, this gives the equivalence used in the manuscript. The Lean target directly states the bounded witness form.",
+      "hypotheses": "The outer goal assumes p is prime. Positive t and k ≥ t put the index and the prime-power window in the domains used in the definitions on pages 6 and 10.",
+      "nonvacuity": "For each t in the candidate range, k = 3 is a concrete permitted index. At p = 2 this index yields the finite count two and violates the required lower bound three.",
+      "quantifiers": "The predicate holds for a fixed p and t only when every natural k with t ≤ k satisfies the inequality. The inclusive premise binds the entire infinite tail.",
+      "scope_and_credit": "Definition 5.1 and Lemma 5.2 belong to Cloitre. The exact threshold at p = 2 is separately recorded in the upstream admissible_two_iff declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f99c92e6a23a12971d872705aeb5834864af624adb7ec26184c5c2647399388d",
+  "repository": "lean4human/L4H-20261210-041816-1A50-CloitreLCMPermanentThresholdThree",
+  "reviewer_operation": "site-review-of9uZxhE6vVrm54fSayKNrGwzJicPrcI_9elj5x411E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript’s original statement and definitions cover the full first question of §7.4. The stock filter and cardinality transcribe Definition 3.5. The positive threshold and every inclusive checkpoint transcribe the condition in Definition 5.1. Lemma 5.2 gives existence of the least threshold, so the universal bound and the bounded witness formulation are equivalent. The decoded English and Chinese publication fields preserve every hypothesis and direction, and their seven statement and eight assumption formula occurrences per locale agree exactly with the supplied KaTeX 0.19.1 records, all with empty warnings. Each excerpt is a literal frozen README substring and each Lean fragment is a literal frozen Target substring.",
+  "source_digest": "54ee464425c24088bdd282baccc6fcfe60ef367e3aa9b88ff77ce0bea5c85700",
+  "target_id": "proposition"
+}
