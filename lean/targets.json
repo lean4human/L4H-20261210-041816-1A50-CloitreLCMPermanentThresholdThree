@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041816-1A50-CloitreLCMPermanentThresholdThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every prime \\(p\\) satisfy \\(t_0(p)\\le 3\\)? Equivalently, for every prime \\(p\\), is there an integer \\(t\\) with \\(1\\le t\\le 3\\) such that \\(S_p^{(1)}(p^k-1)\\ge k\\) for every integer \\(k\\ge t\\)?",
+          "title": "Is Cloitre’s permanent 1-hit stock threshold at most three for every prime?",
+          "value": "From this threshold onward, the number of eligible primes at each prime-power checkpoint is at least the exponent. A uniform bound of three would give the same starting exponent for every prime in the effective finite reduction of §5."
+        },
+        "zh": {
+          "statement": "对每个素数 \\(p\\)，是否都有 \\(t_0(p)\\le 3\\)？等价地，对每个素数 \\(p\\)，是否存在整数 \\(t\\) 满足 \\(1\\le t\\le 3\\)，使所有整数 \\(k\\ge t\\) 都满足 \\(S_p^{(1)}(p^k-1)\\ge k\\)？",
+          "title": "Cloitre 的 1-hit 计数永久阈值对所有素数都至多为 3 吗？",
+          "value": "从这一阈值起，在每个素数幂对应的检查点，计入的素数个数至少等于该幂的指数。若统一上界 3 成立，第 5 节的有效有限化便可对所有素数使用相同的起始指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benoît Cloitre"
+        ],
+        "locator": "arXiv:2510.18891v3, §7.4, p. 23, first question. Definition 3.5, p. 6, and Definition 5.1, p. 10.",
+        "path": "README.md",
+        "prior_credit": "Cloitre gives t₀(2) = 4 as a numerical candidate in Remark 5.4. At the fixed commit, TrureTuring contributors formally refute the universal bound in CloitreLCMThresholdRefutation.result and establish the exact threshold at modulus 2 in admissible_two_iff.",
+        "revision": "03148bbf5d65a606b65fb1c6298ad90dfa0225ed",
+        "sha256": "54ee464425c24088bdd282baccc6fcfe60ef367e3aa9b88ff77ce0bea5c85700"
+      },
+      "state": "preparing",
+      "target_digest": "83c73fbd28e97231371373e1064b1dfff25cfeeeeefc5347796d9939fe54bbbb"
+    }
+  }
 }
